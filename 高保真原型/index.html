@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8EFE2">
+  <title>下厨手记 · Cookbook 三屏原型</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="prototype.js"></script>
+  <script defer src="journal.js"></script>
+</head>
+<body>
+  <div class="board">
+    <header class="board-head">
+      <div class="signature"><i lang="en">Cookbook</i><span>下厨手记</span></div>
+      <div class="board-actions"><a href="收录.html">收个方子</a><button data-board="credits">示例说明</button><button data-board="reset">还原三屏</button></div>
+    </header>
+    <nav class="scene-tabs" aria-label="切换预览场景">
+      <button data-scene="0" aria-pressed="true">挑早餐</button><button data-scene="1" aria-pressed="false">写手记</button><button data-scene="2" aria-pressed="false">再做一次</button>
+    </nav>
+    <main class="spread">
+      <section class="scene active" aria-label="早上挑早餐"><h2 class="scene-label">早上挑早餐</h2><div class="phone"></div></section>
+      <section class="scene" aria-label="做完记一笔"><h2 class="scene-label">做完记一笔</h2><div class="phone"></div></section>
+      <section class="scene" aria-label="下次再做时"><h2 class="scene-label">下次再做时</h2><div class="phone"></div></section>
+    </main>
+    <footer class="board-foot"><span><a href="做后手记.html" style="color:inherit">做后手记</a> · <a href="厨房聊聊.html" style="color:inherit">厨房聊聊</a></span><span>照片为菜式参考，记录为演示数据。</span></footer>
+  </div>
+  <dialog id="info" aria-labelledby="info-title"><div class="dialog-head"><h2 id="info-title"></h2><button type="button" id="dismiss" aria-label="关闭">×</button></div><div id="info-body"></div></dialog>
+  <noscript>开启 JavaScript 可以浏览三个场景。</noscript>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8EFE2">
+  <title>厨房聊聊 · 下厨手记</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chat.css">
+  <script defer src="collect-data.js"></script>
+  <script defer src="chat.js"></script>
+</head>
+<body class="chat-design">
+  <header class="mast"><a class="brand" href="index.html">下厨手记<span>Cookbook</span></a><a href="index.html" class="overview">原型总览</a></header>
+  <nav class="scenarios" aria-label="选择演示场景"><span>试一试</span><button data-scene="collect" aria-pressed="true">收个方子</button><button data-scene="record" aria-pressed="false">做完记一句</button><button data-scene="recall" aria-pressed="false">下次想做</button></nav>
+  <main class="workbench" data-view="chat">
+    <section class="conversation" aria-label="厨房聊天">
+      <div class="conversation-head"><div><h1>厨房聊聊</h1><p>收个方子，或给下次留一句。</p></div><button id="show-book" class="text-button">翻手记 ↗</button></div>
+      <div id="messages" class="messages" role="log" aria-label="聊天记录" aria-live="polite"></div>
+      <form id="compose" class="compose">
+        <div id="context" class="context-strip"></div>
+        <div id="photo-preview" class="photo-draft" hidden></div>
+        <label for="message" class="sr-only">发给厨房助手</label>
+        <textarea id="message" rows="2" placeholder="贴个方子，或说说这次做得怎么样……"></textarea>
+        <div class="compose-actions"><button type="button" id="add-photo" class="text-button">＋ 照片</button><button type="button" id="edit-source" class="text-button">文字与链接</button><button id="send" type="submit" class="send">发送 ↑</button></div>
+        <input id="photo-file" type="file" accept="image/*" hidden>
+        <p id="problem" role="alert"></p>
+      </form>
+    </section>
+    <section class="book-panel" aria-label="手记里的菜谱">
+      <div class="book-top"><button id="back-chat" class="text-button">‹ 回到聊天</button><span>下厨手记</span><button id="library" class="text-button">全部菜谱</button></div>
+      <div id="book" tabindex="-1"></div>
+    </section>
+  </main>
+  <footer class="demo-note">交互演示 · 回复按示例流程呈现，菜谱与手记保存在当前浏览器。</footer>
+  <dialog id="source-dialog" aria-labelledby="source-title"><form id="source-form"><div class="modal-head"><h2 id="source-title">文字与原帖</h2><button type="button" data-close="source-dialog" aria-label="关闭">×</button></div><label for="source-text">整理好的文字</label><textarea id="source-text" rows="9"></textarea><label for="source-url">原帖链接</label><input id="source-url" type="url" placeholder="粘贴原帖链接"><p class="hint" id="source-hint">示例使用本地原文，可换成自己的链接。</p><details id="selection"><summary>只收其中几道</summary><div id="dish-choices"></div></details><p id="source-error" role="alert"></p><button type="submit" class="primary">放进聊天</button></form></dialog>
+  <dialog id="info" aria-labelledby="info-title"><div class="modal-head"><h2 id="info-title"></h2><button type="button" data-close="info" aria-label="关闭">×</button></div><div id="info-body"></div></dialog>
+  <noscript>开启 JavaScript 即可试用聊天和手记。</noscript>
+</body>
+</html>

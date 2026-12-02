@@ -1,0 +1,81 @@
+.collect-board { max-width: 1160px; margin: auto; padding: 24px clamp(20px,4.5vw,65px) 16px; }
+.collection-nav { display: flex; align-items: center; gap: 20px; }
+.collection-nav a, .collection-nav button, .board-actions a { text-decoration: none; color: var(--muted); font-size: 13px; }
+.collection-nav button { color: var(--ink); font-weight: 600; }
+.board-actions a { align-self: center; font-size: inherit; }
+.collection-nav a:hover, .collection-nav button:hover, .board-actions a:hover, .text-link:hover, .quiet:hover { text-decoration: underline; }
+.workbench { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); margin: 25px 0 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.composer, .output { min-width: 0; padding: clamp(22px,3vw,40px); }
+.output { border-left: 1px solid var(--rule); outline: none; }
+.composer h1, .output h2 { font: 700 clamp(34px,4.2vw,49px)/1.17 var(--serif); letter-spacing: -.055em; }
+.lead { color: var(--muted); margin: 9px 0 22px; font-size: 14px; }
+.field-head, .field-label, .tool-line, .receipt-head { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+.field-label { margin-top: 18px; }
+.field-head label, .field-label { font-weight: 600; font-size: 14px; }
+.quiet, .text-link { color: var(--muted); font-size: 13px; min-height: 33px; }
+.quiet { text-decoration: underline; text-underline-offset: 3px; }
+.collect-board textarea, .collect-board input:not([type=checkbox]) { width: 100%; min-width: 0; border: 1px solid var(--rule); border-radius: 5px; background: var(--card); padding: 10px 12px; font-size: 14px; }
+#message { resize: vertical; line-height: 1.75; min-height: 150px; height: 236px; margin-top: 6px; }
+#url { margin-top: 7px; }
+.source-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; border:1px solid var(--rule); border-radius:5px; padding:4px 10px; background:var(--paper); }
+.source-chip[hidden] { display:none; }
+.source-chip button { min-height:33px; font-size:14px; }
+.source-chip span { color:var(--clay); font-size:18px; margin-right:3px; }
+#replace-source { font-size:12px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+.source-hint { font-size: 12px; color: var(--muted); margin: 6px 0; min-height: 18px; }
+#choose { margin: 14px 0 20px; }
+#choose summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 6px 0; }
+#choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px 8px; padding: 4px 0; }
+#choices label { display: flex; align-items: center; gap: 6px; padding: 6px 0; font-size: 14px; }
+#choices input { accent-color: var(--ink); width: 17px; height: 17px; margin: 0; }
+#problem { color: var(--ink); font-size: 14px; margin: 8px 0; }
+#problem:empty { display: none; }
+.collection-foot { display: flex; justify-content: flex-end; font-size: 11px; color: var(--muted); }
+.tool-line { min-height: 32px; margin-bottom: 11px; }
+.tool-line .text-link:first-child { text-align: left; }
+.output .context { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 7px; }
+.context::before { content: ''; width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: var(--honey); }
+.context.done::before { background: var(--olive); }
+.output .intro { color: var(--muted); font-size: 14px; margin: 10px 0 20px; }
+.source-anchor { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: inherit; overflow-wrap: anywhere; }
+.recipe-index { margin: 17px 0 22px; border-top: 1px solid var(--rule); }
+.index-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 10px; padding: 14px 1px; border-bottom: 1px solid var(--rule); text-align: left; }
+.index-row:hover { background: var(--paper); }
+.index-row strong { display: block; font: 700 23px/1.25 var(--serif); }
+.index-row small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.chevron { width: 9px; height: 9px; flex-shrink: 0; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); margin-right: 6px; }
+.result-actions { display: flex; gap: 18px; align-items: center; margin-top:14px; }
+.outline-btn { display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--rule); color: var(--ink); border-radius: 5px; padding: 8px 14px; min-height: 39px; font-size: 14px; }
+.outline-btn[aria-pressed=true] { background: var(--paper); border-color: var(--olive); }
+.output .recipe-name { margin: 8px 0 5px; overflow-wrap: anywhere; }
+.recipe-meta { margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+.recipe-block { margin-top: 19px; }
+.recipe-block h3 { font: 700 20px/1.35 var(--serif); margin: 0 0 7px; }
+.recipe-block p, .recipe-block li { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.recipe-block ul { margin: 0; padding-left: 18px; }
+.recipe-block dl { border-top: 1px solid var(--rule); }
+.recipe-block .ingredients>div { padding: 5px 0; }
+.recipe-block .ingredients dt { overflow-wrap: anywhere; }
+.recipe-block .ingredients dd { flex-shrink: 0; }
+.tip { border-left: 2px solid var(--honey); padding-left: 13px; }
+.tip h3 { font: 600 13px var(--sans); color: var(--muted); }
+.original-line { display: flex; align-items: center; gap: 12px; font-size: 13px; margin: 19px 0 4px; }
+#original pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.7 var(--sans); }
+.library-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.library-filters button { padding: 4px 0; border-bottom: 2px solid transparent; font-size: 13px; color: var(--muted); }
+.library-filters button[aria-pressed=true] { border-color: var(--clay); color: var(--ink); }
+.mobile-back { display: none; }
+@media(max-width:760px) {
+  .collect-board { padding: 13px 14px 10px; }
+  .workbench { display: block; margin: 13px 0 8px; }
+  .composer, .output { padding: 20px 18px 24px; }
+  .output { border-left: 0; }
+  [data-mobile=compose] .output, [data-mobile=read] .composer { display: none; }
+  .mobile-back { display: inline-block; }
+  .collection-nav { gap: 13px; }
+  .collect-board .signature span { display: none; }
+  .collect-board .signature i { font-size: 29px; }
+  #message { height: 212px; }
+  .collect-board .lead { margin-bottom: 14px; }
+  .collect-board .board-head { padding: 2px 2px 10px; }
+}

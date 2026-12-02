@@ -1,0 +1,115 @@
+.journal-page {
+  --spread-width: 1030px;
+  min-height: 100dvh;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+.journal-mast, .journal-spread, .journal-foot {
+  width: min(100%, var(--spread-width));
+  margin-inline: auto;
+}
+.journal-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 86px;
+  border-bottom: 1px solid var(--rule);
+}
+.journal-mast a { color: inherit; text-decoration: none; }
+.journal-mast .other-proto, .recipe-cover figcaption, .journal-foot { font-size: 12px; color: var(--muted); }
+.journal-mast a:hover, .journal-foot button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.journal-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  column-gap: clamp(33px, 5vw, 80px);
+  margin-block: 36px 28px;
+}
+.recipe-cover { margin-top: 43px; }
+.recipe-cover > img { width: 100%; aspect-ratio: 1.07; object-fit: cover; }
+.recipe-cover figcaption { display: flex; justify-content: space-between; margin-top: 10px; }
+.journal-foot button { float: right; color: var(--muted); font-size: 11px; }
+.journal-leaf {
+  position: relative;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  background: var(--card);
+  padding: 15px clamp(24px, 3.2vw, 46px) 24px;
+  min-height: 505px;
+  display: flex;
+  flex-direction: column;
+}
+.journal-leaf .pane, .journal-leaf .feedback .pane { overflow: visible; }
+.journal-leaf .inset { padding-inline: 0; }
+.journal-leaf .feedback { flex: 1; }
+.journal-leaf .device-nav { min-height: 39px; }
+.journal-leaf .back { margin-left: -4px; }
+.journal-leaf .back:hover, .journal-leaf .secondary:hover { text-decoration: underline; }
+.journal-leaf .recipe-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 16px 0 24px; }
+.journal-leaf .dish-title { margin: 0 0 8px; font-size: clamp(37px, 11cqw, 50px); }
+.recipe-heading img { display: none; }
+.reading-note { border-left: 3px solid var(--clay); padding: 0 0 1px 16px; margin: 25px 0 30px; }
+.entry-caption { display: flex; align-items: baseline; gap: 12px; margin-bottom: 7px; }
+.entry-caption strong { font-weight: 650; font-size: 13px; }
+.entry-caption time, .reading-note small, .entry-tags { color: var(--muted); font-size: 12px; }
+.reading-note blockquote { font: 600 clamp(21px, 5.7cqw, 27px)/1.57 var(--serif); white-space: pre-wrap; }
+.reading-note small { display: block; margin-top: 10px; }
+.note-photo { margin-top: 10px; }
+.note-photo img { width: auto; max-width: 100%; max-height: 190px; object-fit: contain; }
+.entry-tags { margin-top: 6px; }
+.recipe-ingredients h2 { font: 700 21px/1.4 var(--serif); }
+.recipe-ingredients .ingredients-heading { padding-bottom: 9px; }
+.recipe-ingredients .ingredients > div { padding: 10px 0; }
+.journal-leaf .dock { padding: 18px 0 0; background: transparent; border: 0; }
+.journal-leaf .primary { min-height: 48px; font-size: 17px; }
+.journal-leaf .primary:focus-visible { outline-offset: 2px; }
+.journal-leaf .history-btn { margin: 6px 0 0; font-size: 12px; }
+.journal-leaf .history-btn .ico { width: 13px; }
+.journal-leaf .book-head { padding: 25px 0 8px; }
+.journal-leaf .rest { border-top: 1px solid var(--rule); }
+.journal-leaf .book-row { padding: 15px 0; }
+.journal-leaf .book-row .thumb { flex-basis: 72px; height: 72px; }
+.journal-leaf .book-row .ellipsis { margin-top: 4px; color: var(--ink); }
+.journal-leaf .feedback-head { margin: 11px 0 0; }
+.journal-leaf .question { font-size: clamp(30px, 8.5cqw, 40px); margin: 18px 0 12px; }
+.journal-leaf .question br { display: none; }
+.journal-leaf .note-input {
+  font: 500 clamp(19px, 5.1cqw, 23px)/1.65 var(--serif);
+  padding: 12px 14px;
+  min-height: 99px;
+  border: 0;
+  border-left: 3px solid var(--clay);
+  background: var(--paper);
+}
+.journal-leaf .photo-caption:has(+ .attachment-row .empty-photo) { display: none; }
+.journal-leaf .attachment-row { margin-top: 14px; }
+.journal-leaf .empty-photo {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: none; border: 0; width: auto; aspect-ratio: auto;
+  font-size: 14px; min-height: 40px;
+}
+.journal-leaf .empty-photo .ico { width: 19px; height: 19px; margin: 0; }
+.journal-leaf .tags { padding: 8px 0 16px; }
+.journal-leaf .tags button { min-height: 32px; padding-inline: 13px; }
+.journal-leaf .photo-caption { margin: 14px 0 0; }
+.journal-leaf .snack { position: static; align-self: center; background: transparent; color: var(--muted); padding: 6px 0 0; order: 2; }
+.journal-foot { border-top: 1px solid var(--rule); padding-block: 11px 17px; }
+.used-recipe { font-size: 13px; margin: 8px 0; }
+.used-recipe summary { cursor: pointer; color: var(--muted); }
+.history-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.journal-page dialog .mini-photo img { object-fit: contain; }
+@media (max-width: 720px) {
+  .journal-page { padding: 0; }
+  .journal-mast, .journal-foot { width: calc(100% - 36px); max-width: 475px; }
+  .journal-mast { min-height: 57px; }
+  .journal-mast .signature { gap: 10px; }
+  .journal-mast .signature i { font-size: 28px; }
+  .journal-mast .signature span { display: inline; font-size: 14px; }
+  .journal-spread { display: block; margin: 12px auto; max-width: 500px; }
+  .recipe-cover { display: none; }
+  .journal-leaf { margin: 0 10px; padding: 12px 20px 20px; min-height: min(565px, calc(100dvh - 123px)); }
+  .journal-leaf .recipe-heading { margin: 10px 0 20px; }
+  .recipe-heading img { display: block; width: 63px; height: 63px; object-fit: cover; }
+  .reading-note { margin: 22px 0 25px; padding-left: 13px; }
+  .journal-foot { border: 0; padding-block: 0 12px; font-size: 11px; }
+  .journal-leaf .feedback .dock { margin-top: auto; }
+}

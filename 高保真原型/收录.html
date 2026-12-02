@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8EFE2">
+  <title>收个方子 · 下厨手记</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collect.css">
+  <script defer src="collect-data.js"></script>
+  <script defer src="collect.js"></script>
+</head>
+<body>
+  <div class="collect-board" id="board" data-mobile="compose">
+    <header class="board-head">
+      <div class="signature"><i lang="en">Cookbook</i><span>下厨手记</span></div>
+      <nav class="collection-nav" aria-label="手记导航"><a href="index.html">三屏原型</a><button id="open-library" type="button">已收菜谱</button></nav>
+    </header>
+    <main class="workbench">
+      <section class="composer" aria-labelledby="compose-title" id="composer">
+        <h1 id="compose-title">收个方子</h1>
+        <p class="lead">把整理好的文字和原帖一起发来。</p>
+        <form id="collect-form" novalidate>
+          <div class="field-head"><label for="message">整理好的文字</label><button class="quiet" id="sample" type="button">用四菜示例</button></div>
+          <textarea id="message" rows="9" placeholder="粘贴小红书 AI 整理的文字……" spellcheck="false"></textarea>
+          <label class="field-label" for="url">原帖链接</label>
+          <div id="sample-attachment" class="source-chip" hidden><button type="button" id="open-sample"><span aria-hidden="true">↗</span> 四道菜的示例原文</button><button type="button" id="replace-source">换成我的链接</button></div>
+          <input id="url" type="text" inputmode="url" autocomplete="off" placeholder="粘贴原帖链接">
+          <p class="source-hint" id="url-hint"></p>
+          <details id="choose"><summary>只想收其中几道？</summary><div id="choices"></div></details>
+          <p id="problem" role="alert"></p>
+          <button class="primary" id="send">收进手记</button>
+        </form>
+      </section>
+      <section class="output" id="output" aria-label="收录结果与菜谱" tabindex="-1"></section>
+    </main>
+    <footer class="collection-foot">收录原型 · 收藏保存在当前浏览器</footer>
+  </div>
+  <dialog id="original" aria-labelledby="original-title"><div class="dialog-head"><h2 id="original-title">四菜示例原文</h2><button type="button" aria-label="关闭">×</button></div><p class="muted">这是此次演示所用的整理文字。原视频链接尚未提供。</p><pre></pre></dialog>
+  <noscript>开启 JavaScript 即可试用收录原型。</noscript>
+</body>
+</html>

@@ -1,0 +1,128 @@
+.chat-design { min-height:100dvh; }
+.chat-design a { color:inherit; text-underline-offset:4px; }
+.mast { width:min(1120px,calc(100% - 80px)); margin:auto; display:flex; align-items:center; justify-content:space-between; min-height:88px; border-bottom:1px solid var(--rule); }
+.brand { display:flex; align-items:baseline; gap:18px; text-decoration:none; font:700 24px var(--serif); }
+.brand span { font:italic 24px Georgia,serif; color:var(--muted); }
+.overview { font-size:12px; }
+.scenarios { display:flex; align-items:center; justify-content:center; gap:24px; padding:19px 16px 24px; font-size:13px; }
+.scenarios span { color:var(--muted); font-size:11px; }
+.scenarios button { min-height:36px; color:var(--muted); border-bottom:2px solid transparent; }
+.scenarios [aria-pressed=true] { color:var(--ink); border-color:var(--clay); font-weight:600; }
+.workbench { max-width:1060px; padding:0 32px; margin:auto; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:62px; align-items:start; }
+.conversation { min-width:0; display:flex; flex-direction:column; height:730px; }
+.conversation-head { display:flex; justify-content:space-between; align-items:center; padding:8px 0 20px; }
+.conversation-head h1 { font:700 39px/1.15 var(--serif); letter-spacing:-1.5px; }
+.conversation-head p { color:var(--muted); font-size:12px; margin-top:7px; }
+.text-button { color:var(--muted); font-size:12px; min-height:34px; }
+.text-button:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.messages { flex:1; min-height:100px; overflow:auto; padding:0 3px 20px 0; scrollbar-width:thin; scrollbar-color:var(--rule) transparent; }
+.message { margin:20px 0 28px; font-size:14px; line-height:1.75; }
+.message.user { background:var(--card); border-radius:10px 10px 0 10px; padding:14px 17px; margin-left:45px; }
+.message > p { white-space:pre-wrap; overflow-wrap:anywhere; }
+.message .speaker { display:block; color:var(--muted); font-size:11px; margin-bottom:8px; }
+.message.assistant > p { max-width:29em; }
+.message-image { max-width:190px; max-height:155px; object-fit:cover; border-radius:4px; margin-top:9px; }
+.welcome { margin:33px 0; }
+.welcome h2 { font:600 28px/1.5 var(--serif); margin-bottom:13px; max-width:10em; }
+.welcome p { color:var(--muted); font-size:14px; line-height:1.8; max-width:22em; }
+.result-list { margin:15px 0 8px; border-top:1px solid var(--rule); }
+.result-row { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:11px 0; border-bottom:1px solid var(--rule); gap:15px; }
+.result-row strong { display:block; font:700 22px/1.4 var(--serif); }
+.result-row small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.result-row .arrow { font-size:20px; color:var(--clay); }
+.reply-note { border-left:3px solid var(--clay); padding-left:12px; margin:11px 0; font:600 20px/1.6 var(--serif); white-space:pre-wrap; }
+.reply-actions { display:flex; gap:16px; flex-wrap:wrap; }
+.reply-actions button { min-height:36px; text-decoration:underline; text-underline-offset:4px; font-size:13px; }
+.compose { border:1px solid var(--rule); background:var(--card); border-radius:10px; padding:12px 14px 10px; }
+.compose textarea { width:100%; border:0; background:transparent; resize:vertical; min-height:60px; max-height:180px; line-height:1.7; font-size:14px; padding:8px 0; }
+.compose textarea::placeholder { color:var(--muted); }
+.context-strip:empty { display:none; }
+.context-strip { display:flex; flex-wrap:wrap; gap:5px 14px; align-items:center; font-size:12px; padding-bottom:7px; border-bottom:1px solid var(--rule); color:var(--muted); }
+.context-strip button { min-height:28px; font-size:12px; text-align:left; }
+.context-strip .context-dish { color:var(--ink); font-weight:600; }
+.compose-actions { display:flex; align-items:center; gap:14px; }
+.send { background:var(--ink); color:var(--card); margin-left:auto; font-size:13px; min-height:38px; padding:0 14px; border-radius:5px; }
+.send:hover { background:var(--clay); }
+#problem:not(:empty), #source-error:not(:empty) { margin-top:9px; font-size:12px; }
+.photo-draft:not([hidden]) { display:flex; gap:12px; align-items:center; padding:10px 0; font-size:12px; }
+.photo-draft img { width:65px; height:65px; object-fit:cover; border-radius:4px; }
+.book-panel { background:var(--card); border-top:3px solid var(--clay); min-height:730px; padding:10px 28px 26px; box-shadow:0 10px 45px color-mix(in srgb,var(--ink) 4%,transparent); }
+.book-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:19px; }
+.book-top > span { font:600 14px var(--serif); }
+#back-chat { display:none; }
+#book h2 { font:700 39px/1.18 var(--serif); letter-spacing:-1px; margin:13px 0 8px; }
+.book-meta { color:var(--muted); font-size:12px; }
+.book-cover { display:flex; align-items:center; gap:18px; margin:20px 0 26px; }
+.book-cover img { width:95px; height:95px; object-fit:cover; }
+.book-cover h2 { margin-top:0!important; font-size:32px!important; }
+.book-quote { margin:24px 0; border-left:3px solid var(--clay); padding:0 0 2px 14px; }
+.book-quote time { font-size:11px; color:var(--muted); margin-left:10px; }
+.book-quote h3 { font:600 13px var(--sans); }
+.book-quote blockquote { font:600 23px/1.55 var(--serif); white-space:pre-wrap; margin-top:9px; }
+.book-note-photo { max-height:155px; width:100%; object-fit:contain; object-position:left; margin-top:10px; }
+.recipe-block { margin:24px 0; }
+.recipe-block h3 { font:700 21px var(--serif); margin-bottom:10px; }
+.recipe-block .ingredients>div { padding:8px 0; }
+.recipe-block .ingredients dd { flex-shrink:0; }
+.recipe-block p { font-size:13px; line-height:1.8; margin:5px 0; }
+.recipe-block ul { padding-left:18px; font-size:13px; line-height:1.8; margin:0; }
+.book-links { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.book-links a, .book-links button { color:var(--muted); font-size:12px; min-height:34px; }
+.pin { margin-top:20px; width:100%; padding:11px; border:1px solid var(--rule); border-radius:4px; font-size:14px; }
+.pin[aria-pressed=true] { border-color:var(--olive); background:color-mix(in srgb,var(--olive) 17%,var(--card)); }
+.book-search { width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--rule); background:none; border-radius:0; margin:13px 0 5px; font-size:14px; }
+.book-filters { display:flex; gap:15px; flex-wrap:wrap; margin:6px 0 15px; }
+.book-filters button { min-height:35px; color:var(--muted); font-size:12px; border-bottom:2px solid transparent; }
+.book-filters [aria-pressed=true] { border-color:var(--clay); color:var(--ink); }
+.empty-book { padding:14px 0 30px; }
+.empty-book img { width:100%; aspect-ratio:1.55; object-fit:cover; margin-bottom:20px; }
+.empty-book p { color:var(--muted); font-size:13px; line-height:1.8; }
+.empty-book .result-row { margin-top:16px; border-top:1px solid var(--rule); }
+.demo-note { width:min(1060px,calc(100% - 40px)); margin:19px auto 22px; color:var(--muted); font-size:11px; text-align:center; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.chat-design dialog { width:min(500px,92vw); padding:22px; }
+.modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.modal-head h2 { font:700 26px var(--serif); }
+.modal-head button { min-width:36px; min-height:36px; font-size:26px; }
+.chat-design dialog label { display:block; font-size:13px; margin:10px 0 6px; }
+.chat-design dialog textarea,.chat-design dialog input[type=url] { width:100%; border:1px solid var(--rule); background:var(--paper); border-radius:4px; padding:10px; font-size:13px; }
+.chat-design dialog textarea { resize:vertical; line-height:1.7; }
+.chat-design dialog .hint { font-size:12px; color:var(--muted); }
+.chat-design dialog details { margin:16px 0; font-size:13px; }
+.chat-design dialog summary { cursor:pointer; }
+#info-body pre { white-space:pre-wrap; font:13px/1.8 var(--sans); }
+#dish-choices { display:grid; grid-template-columns:1fr 1fr; margin-top:8px; }
+#dish-choices input { accent-color:var(--clay); }
+#source-dialog .primary { font-size:16px; margin-top:14px; }
+.history-entry { padding:14px 0; border-bottom:1px solid var(--rule); }
+.history-entry p { white-space:pre-wrap; }
+@media(max-width:760px) {
+ .mast { width:calc(100% - 36px); min-height:60px; }
+ .brand { font-size:21px; gap:10px; }.brand span { font-size:18px; }
+ .overview { font-size:11px; }
+ .scenarios { gap:19px; padding:6px 10px 11px; }.scenarios span { display:none; }
+ .workbench { display:block; padding:0 18px; max-width:500px; }
+ .conversation { height:calc(100dvh - 147px); min-height:500px; }
+ .conversation-head { padding:4px 0 8px; }.conversation-head h1 { font-size:30px; }.conversation-head p { font-size:11px; }
+ .messages { padding-bottom:10px; }
+ .message { margin:16px 0 20px; font-size:14px; }.message.user { margin-left:27px; padding:11px 13px; }
+ .result-row { padding:9px 0; }.result-row strong { font-size:22px; }
+ .compose { padding:10px 12px 8px; }.compose textarea { font-size:16px; }
+ .book-panel { display:none; min-height:calc(100dvh - 148px); padding:8px 18px 23px; }
+ .workbench[data-view=book] .conversation { display:none; }.workbench[data-view=book] .book-panel { display:block; }
+ .book-top { margin-bottom:13px; }.book-top > span { display:none; }#back-chat { display:block; }
+ .book-cover { margin:14px 0 24px; }.book-cover img { width:73px; height:73px; }
+ .book-cover h2 { font-size:32px!important; }
+ .book-quote { margin:20px 0; }.book-quote blockquote { font-size:22px; }
+ .recipe-block { margin:22px 0; }
+ .demo-note { margin:12px auto; font-size:10px; line-height:1.6; }
+ .welcome { margin:28px 0; }.welcome h2 { font-size:25px; }
+}
+/* 长菜谱在手记内翻阅，聊天的输入框始终可见。 */
+@media(min-width:761px) {
+ .book-panel { height:730px; display:flex; flex-direction:column; }
+ .book-top { flex-shrink:0; }
+ #book { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--rule) transparent; padding-right:4px; }
+ .message { margin:14px 0 18px; }
+ .result-row { padding:8px 0; }
+}
